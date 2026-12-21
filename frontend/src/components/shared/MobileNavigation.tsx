@@ -1,4 +1,3 @@
-
 import { Link } from "react-router";
 import type { MainNavItem } from "@/types";
 import { Icons } from "@/components/icons";
@@ -17,12 +16,28 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useEffect, useState } from "react";
 
 interface MainNavigationProps {
   items?: MainNavItem[];
 }
 
 export default function MobileNavigation({ items }: MainNavigationProps) {
+  const [isDesktop, setIsDesktop] = useState(false);
+  const query = "(min-width: 1024px)";
+
+  useEffect(() => {
+    function onChange(event: MediaQueryListEvent) {
+      setIsDesktop(event.matches);
+    }
+    const result = matchMedia(query);
+    result.addEventListener("change", onChange);
+
+    return () => result.removeEventListener("change", onChange);
+  }, [query]);
+
+  if (isDesktop) return null;
+
   return (
     <div className="flex w-full items-center justify-between lg:hidden">
       <Link
@@ -53,9 +68,7 @@ export default function MobileNavigation({ items }: MainNavigationProps) {
           {/* Header */}
           <div className="flex h-16 items-center border-b px-6">
             <SheetClose
-              render={
-                <Link to="/" className="flex items-center gap-3" />
-              }
+              render={<Link to="/" className="flex items-center gap-3" />}
             >
               <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                 <Icons.logo className="size-6" aria-hidden="true" />
@@ -80,10 +93,7 @@ export default function MobileNavigation({ items }: MainNavigationProps) {
                 {/* Dropdown Navigation */}
                 {items?.[0]?.card && (
                   <Accordion className="w-full">
-                    <AccordionItem
-                      value="main-menu"
-                      className="border-b-0"
-                    >
+                    <AccordionItem value="main-menu" className="border-b-0">
                       <AccordionTrigger className="rounded-xl px-3 py-3 text-sm font-medium hover:bg-accent hover:no-underline">
                         {items[0].title}
                       </AccordionTrigger>
@@ -131,9 +141,7 @@ export default function MobileNavigation({ items }: MainNavigationProps) {
 
           {/* Footer */}
           <div className="border-t bg-muted/30 px-6 py-5">
-            <p className="text-sm font-semibold">
-              {siteConfig.name}
-            </p>
+            <p className="text-sm font-semibold">{siteConfig.name}</p>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
               {siteConfig.description}
             </p>
