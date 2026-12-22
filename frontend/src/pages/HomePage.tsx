@@ -1,8 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router";
 import Couch from "@/data/images/couch.png";
+import ProductCarousel from "@/components/shared/ProductCarousel"; 
+import { products } from "@/data/products";
 
 function HomePage() {
+  
   return (
     <div className="container mx-auto">
       <div className="flex flex-col lg:flex-row lg:justify-between">
@@ -18,7 +21,7 @@ function HomePage() {
           <div>
             <Button
               asChild
-              className="mr-2 rounded-full bg-orange-300 px-8 py-6 text-base font-bold"
+              className="mr-2 rounded-full bg-orange-300 hover:bg-cutom px-8 py-6 text-base font-bold"
             >
               <Link to="#">Shop Now</Link>
             </Button>
@@ -33,6 +36,10 @@ function HomePage() {
         </div>
         {/* Image Section */}
         <img src={Couch} alt="Couch" className="w-full lg:w-3/5" />
+      </div>
+
+      <div className="px-15">
+      <ProductCarousel products={products} />
       </div>
     </div>
   );

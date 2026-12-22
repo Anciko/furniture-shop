@@ -1,3 +1,4 @@
+import type { Image } from "@/types";
 import p1 from "@/data/images/p-1.webp";
 import p2 from "@/data/images/p-2.webp";
 import p3 from "@/data/images/p-3.webp";
@@ -6,6 +7,11 @@ import p5 from "@/data/images/p-5.webp";
 import p6 from "@/data/images/p-6.webp";
 import p7 from "@/data/images/p-7.webp";
 import p8 from "@/data/images/p-8.webp";
+
+let nextImageId = 1;
+
+const createImages = (...paths: string[]): Image[] =>
+  paths.map((path) => ({ id: nextImageId++, path }));
 
 export const filterList = {
   types: [
@@ -24,11 +30,11 @@ export const filterList = {
 
 export const products = [
   {
-    id: "uuid1",
+    id: 1,
     name: "Nordic Chair",
     description:
       "Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quam ut purus rutrum lobortis",
-    images: [p1, p4, p7],
+    images: createImages(p1, p4, p7),
     categoryId: "uuid1",
     price: 230,
     discount: 0,
@@ -37,11 +43,11 @@ export const products = [
     status: "active",
   },
   {
-    id: "uuid2",
+    id: 2,
     name: "Kruzo Aero Chair",
     description:
       "Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quam ut purus rutrum lobortis",
-    images: [p2, p5, p8],
+    images: createImages(p2, p5, p8),
     categoryId: "uuid2",
     price: 180.85,
     discount: 200,
@@ -50,11 +56,11 @@ export const products = [
     status: "active",
   },
   {
-    id: "uuid3",
+    id: 3,
     name: "Ergonomic Chair",
     description:
       "Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quam ut purus rutrum lobortis",
-    images: [p3, p1, p6],
+    images: createImages(p3, p1, p6),
     categoryId: "uuid1",
     price: 90,
     discount: 110,
@@ -63,11 +69,11 @@ export const products = [
     status: "active",
   },
   {
-    id: "uuid4",
+    id: 4,
     name: "Nordic Chair",
     description:
       "Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quam ut purus rutrum lobortis",
-    images: [p4, p2, p7],
+    images: createImages(p4, p2, p7),
     categoryId: "uuid3",
     price: 1500,
     discount: 0,
@@ -76,11 +82,11 @@ export const products = [
     status: "sold",
   },
   {
-    id: "uuid5",
+    id: 5,
     name: "Kruzo Aero Chair",
     description:
       "Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quam ut purus rutrum lobortis",
-    images: [p5, p3, p8],
+    images: createImages(p5, p3, p8),
     categoryId: "uuid1",
     price: 230,
     discount: 0,
@@ -89,11 +95,11 @@ export const products = [
     status: "active",
   },
   {
-    id: "uuid6",
+    id:6,
     name: "Ergonomic Chair",
     description:
       "Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quam ut purus rutrum lobortis",
-    images: [p6, p2, p4],
+    images: createImages(p6, p2, p4),
     categoryId: "uuid1",
     price: 140,
     discount: 150,
@@ -102,11 +108,11 @@ export const products = [
     status: "sold",
   },
   {
-    id: "uuid7",
+    id: 7,
     name: "Nordic Chair",
     description:
       "Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quam ut purus rutrum lobortis",
-    images: [p7, p1, p3],
+    images: createImages(p7, p1, p3),
     categoryId: "uuid3",
     price: 210,
     discount: 0,
@@ -115,11 +121,11 @@ export const products = [
     status: "active",
   },
   {
-    id: "uuid8",
+    id: 8,
     name: "Ergonomic Chair",
     description:
       "Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quam ut purus rutrum lobortis",
-    images: [p8, p4, p2],
+    images: createImages(p8, p4, p2),
     categoryId: "uuid2",
     price: 140,
     discount: 150,
@@ -128,11 +134,11 @@ export const products = [
     status: "active",
   },
   {
-    id: "uuid9",
+    id: 9,
     name: "Kruzo Aero Chair",
     description:
       "Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quam ut purus rutrum lobortis",
-    images: [p5, p3, p8],
+    images: createImages(p5, p3, p8),
     categoryId: "uuid1",
     price: 250,
     discount: 260,

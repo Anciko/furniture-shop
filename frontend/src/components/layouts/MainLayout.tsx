@@ -6,7 +6,7 @@ function MainLayout() {
   return (
     <>
       <Header />
-      <div className="pt-16 section-container">
+      <div className="pt-16 section-container ">
         <Outlet />
       </div>
       <Footer />
