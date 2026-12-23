@@ -1,14 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router";
 import Couch from "@/data/images/couch.png";
-import ProductCarousel from "@/components/shared/ProductCarousel"; 
 import { products } from "@/data/products";
+import FeatureProducts from "@/components/shared/FeatureProducts";
+import FeatureBlogs from "@/components/shared/FeatureBlogs";
+import { posts } from "@/data/posts";
 
 function HomePage() {
-  
   return (
-    <div className="container mx-auto">
-      <div className="flex flex-col lg:flex-row lg:justify-between">
+    <>
+      <div className="flex flex-col pb-8 lg:flex-row lg:justify-between lg:pb-12">
         {/* Text Section */}
         <div className="my-8 text-center lg:mb-0 lg:mt-16 lg:w-2/5 lg:text-left">
           <h1 className="mb-4 text-4xl font-extrabold text-own lg:mb-8 lg:text-6xl">
@@ -37,11 +38,9 @@ function HomePage() {
         {/* Image Section */}
         <img src={Couch} alt="Couch" className="w-full lg:w-3/5" />
       </div>
-
-      <div className="px-15">
-      <ProductCarousel products={products} />
-      </div>
-    </div>
+      <FeatureProducts products={products} />
+      <FeatureBlogs posts={posts} />
+    </>
   );
 }
 

@@ -15,7 +15,6 @@ export type Image = {
   path: string;
 };
 
-
 export type Product = {
   id: number;
   name: string;
@@ -27,4 +26,15 @@ export type Product = {
   rating: number;
   inventory: number;
   status: string;
+};
+
+export type Post = {
+  id: string | number;
+  author: string;
+  title: string;
+  content: string;
+  image: Image;
+  body: string;
+  updated_at: string;
+  tags: string[];
 };
