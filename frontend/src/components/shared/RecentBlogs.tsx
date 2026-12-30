@@ -6,12 +6,11 @@ import {
 import type { Post } from "@/types";
 import { Link } from "react-router";
 
-export default function FeatureBlogs({
+export default function RecentBlogs({
   posts,
 }: {
   posts: Post[];
   }) {
-  console.log(posts);
   return (
     <section className="py-12 lg:py-16">
       <div className="flex flex-col">
@@ -36,29 +35,26 @@ export default function FeatureBlogs({
               const image = Array.isArray(post.image)
                 ? post.image[0]
                 : post.image;
-              console.log(image)
               return (
                 <Card
                 key={post.id}
                 className="grid grid-rows-[auto_auto_1fr_auto] overflow-hidden pt-0 "
               >
-                <a
-                  href={`/posts/${post.id}`}
-                  target="_blank"
-                  tabIndex={-1}
-                  aria-hidden="true"
+                <Link
+                  to={`/blogs/${post.id}`}
+                  aria-label={`Read ${post.title}`}
                   className="block aspect-video w-full overflow-hidden bg-muted"
                 >
                   <img
-                    src={image?.src ?? image?.path}
-                    alt={image?.alt ?? post.title}
+                    src={image?.path}
+                    alt={post.title}
                     className="h-full w-full object-cover object-center transition-opacity duration-300 hover:opacity-90"
                   />
-                </a>
+                </Link>
                 <CardHeader className="gap-3">
                   <h3 className="text-lg leading-snug font-semibold text-balance line-clamp-1">
                     <Link
-                      to={`posts/${post.id}`}
+                      to={`/blogs/${post.id}`}
                       className="underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
                     >
                       {post.title}

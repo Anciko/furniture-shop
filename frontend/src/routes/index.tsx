@@ -3,8 +3,8 @@ import MainLayout from "@/components/layouts/MainLayout";
 import HomePage from "@/pages/HomePage";
 import AboutPage from "@/pages/AboutPage";
 import ErrorPage from "@/pages/ErrorPage";
-import BlogPage from "@/pages/BlogPage";
-import BlogDetailPage from "@/pages/BlogDetailPage";
+import BlogPage from "@/pages/blogs/BlogPage";
+import BlogDetailPage from "@/pages/blogs/BlogDetailPage";
 
 export const router = createBrowserRouter([
   {

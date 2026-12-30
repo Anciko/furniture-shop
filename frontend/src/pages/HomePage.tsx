@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import Couch from "@/data/images/couch.png";
 import { products } from "@/data/products";
 import FeatureProducts from "@/components/shared/FeatureProducts";
-import FeatureBlogs from "@/components/shared/FeatureBlogs";
+import RecentBlogs from "@/components/shared/RecentBlogs";
 import { posts } from "@/data/posts";
 
 function HomePage() {
@@ -21,17 +21,17 @@ function HomePage() {
           </p>
           <div>
             <Button
-              asChild
+              render={<Link to="#" />}
               className="mr-2 rounded-full bg-orange-300 hover:bg-cutom px-8 py-6 text-base font-bold"
             >
-              <Link to="#">Shop Now</Link>
+              Shop Now
             </Button>
             <Button
-              asChild
+              render={<Link to="#" />}
               variant="outline"
               className="rounded-full px-8 py-6 text-base font-bold text-own"
             >
-              <Link to="#">Explore</Link>
+              Explore
             </Button>
           </div>
         </div>
@@ -39,7 +39,7 @@ function HomePage() {
         <img src={Couch} alt="Couch" className="w-full lg:w-3/5" />
       </div>
       <FeatureProducts products={products} />
-      <FeatureBlogs posts={posts} />
+      <RecentBlogs posts={posts} />
     </>
   );
 }

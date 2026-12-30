@@ -29,8 +29,8 @@ function ErrorPage() {
             <CardDescription>An error occurs accidently.</CardDescription>
           </CardHeader>
           <CardFooter className="flex justify-center">
-            <Button variant="outline" asChild>
-              <Link to="/">Go to Home Page</Link>
+            <Button variant="outline" render={<Link to="/" />}>
+              Go to Home Page
             </Button>
           </CardFooter>
         </Card>

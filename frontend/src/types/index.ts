@@ -33,7 +33,7 @@ export type Post = {
   author: string;
   title: string;
   content: string;
-  image: Image;
+  image: Image | Image[];
   body: string;
   updated_at: string;
   tags: string[];
